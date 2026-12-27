@@ -16,8 +16,8 @@ cd sdust.cr
 shards build --release
 ```
 
-To enable parallel processing with `--threads`, build with Crystal's execution
-context preview flags:
+Release binaries support parallel processing with `--threads`. To enable
+it when building from source, use Crystal's execution context preview flags:
 
 ```console
 shards build --release -Dpreview_mt -Dexecution_context
