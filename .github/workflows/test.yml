@@ -37,10 +37,9 @@ jobs:
           msystem: UCRT64
           install: make diffutils mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib
       - name: Compare with the original sdust
-        shell: ${{ matrix.os == 'windows' && 'msys2 {0}' || 'bash' }}
-        run: |
-          set -eu
-          make -C sdust CFLAGS="-O2 -std=gnu99"
-          ./sdust/sdust -t 8 -w 20 spec/fixtures/moo.fa.gz > original_sdust.out
-          ./bin/sdust -t 8 -w 20 spec/fixtures/moo.fa.gz > crystal_sdust.out
-          diff -u <(tr -d '\r' < original_sdust.out) <(tr -d '\r' < crystal_sdust.out)
+        if: runner.os != 'Windows'
+        run: bash .github/compare.sh
+      - name: Compare with the original sdust (Windows)
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: bash .github/compare.sh
