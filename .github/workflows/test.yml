@@ -37,7 +37,7 @@ jobs:
           msystem: UCRT64
           install: make diffutils mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib
       - name: Compare with the original sdust
-        shell: ${{ runner.os == 'Windows' && 'msys2 {0}' || 'bash' }}
+        shell: ${{ matrix.os == 'windows' && 'msys2 {0}' || 'bash' }}
         run: |
           set -eu
           make -C sdust CFLAGS="-O2 -std=gnu99"
